@@ -537,6 +537,7 @@ dialog#zoom::backdrop{background:rgba(0,0,0,.72)}
       <h2 id="completeTitle" tabindex="-1"></h2>
       <p id="completeText"></p>
       <div class="complete-actions">
+        <a class="btn primary big hide" id="completeMall" href="https://www.samsung.com/sec/business/member/indexSpecinLogin/?loginType=SPECIN&amp;returnUrl=%2Fsec%2Fbusiness%2FspecIn%2FgoGsWelFareMall%2F" target="specin_samsung_window">마일리지몰 바로가기 ↗</a>
         <button type="button" class="btn primary big hide" id="completeNext"></button>
         <button type="button" class="btn big" id="completeHome">처음으로</button>
       </div>
@@ -732,9 +733,9 @@ function renderWizard(){
         : "옆에 열린 삼성 사이트 창에 안내된 내용을 직접 입력해 주세요.";
   } else if (mode === "join"){
     currentExternalUrl = URL_MALL;
-    ext.textContent = "스펙인 로그인 후 마일리지몰로 이동 ↗";
+    ext.textContent = "마일리지몰 회원가입 ↗";
     $("stepHint").textContent = isMobile()
-      ? "아래 ‘마일리지몰 페이지에서 하기’를 누르면 삼성 페이지가 새 창에서 열려요. 스펙인 가입 후 마일리지몰 바로가기를 눌러 회원가입을 진행해 주세요."
+      ? "아래 ‘마일리지몰 회원가입’을 누르면 삼성 페이지가 새 창에서 열려요. 스펙인 가입 후 마일리지몰 바로가기를 눌러 회원가입을 진행해 주세요."
       : "스펙인 가입 후 마일리지몰 바로가기를 눌러 마일리지몰 회원가입을 진행해 주세요.";
   } else {
     currentExternalUrl = URL_APPLY;
@@ -746,7 +747,7 @@ function renderWizard(){
   ext.href = currentExternalUrl;
   $("mobileSamsungLink").href = currentExternalUrl;
   $("mobileSamsungLink").textContent = (mode === "join" && stepIndex >= 5)
-    ? "마일리지몰 페이지에서 하기 ↗" : "삼성 페이지에서 하기 ↗";
+    ? "마일리지몰 회원가입 ↗" : "삼성 페이지에서 하기 ↗";
   $("wizardSamsungLink").href = currentExternalUrl;
   $("stepExternalFallback").href = currentExternalUrl;
   $("stepExternalFallback").classList.add("hide");
@@ -1027,12 +1028,10 @@ function completeCurrentStep(){
     window.scrollTo(0, 0);
     if (mode === "join" && stepIndex === 5 && !isMobile()) openSamsung(URL_MALL);
     if (mode === "join" && stepIndex === 5 && isMobile()){
-      setStatus("popupStatus", "이제 마일리지몰 가입 단계예요. 아래 ‘마일리지몰 페이지에서 하기’를 눌러 주세요.");
+      setStatus("popupStatus", "이제 마일리지몰 가입 단계예요. 아래 ‘마일리지몰 회원가입’을 눌러 주세요.");
     }
-  } else if (isMobile()){
-    finishFlow();
   } else {
-    show("home", "homeTitle");
+    finishFlow();
   }
 }
 function finishFlow(){
@@ -1043,6 +1042,9 @@ function finishFlow(){
   $("completeText").textContent = doneMode === "join"
     ? "스펙인 가입과 마일리지몰 가입까지 마쳤어요. 이제 마일리지 신청 대상 모델을 확인해 보세요."
     : "신청을 제출했어요. 삼성 페이지에서 제출 완료 화면이 떴는지 확인해 주세요.";
+  var mall = $("completeMall");
+  mall.href = URL_MALL;
+  mall.classList.toggle("hide", doneMode !== "apply");
   var next = $("completeNext");
   next.classList.toggle("hide", doneMode !== "join");
   next.textContent = "대상 모델 확인하기 →";
