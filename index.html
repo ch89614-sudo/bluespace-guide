@@ -107,13 +107,8 @@ p{color:var(--muted); margin:6px 0}
 }
 .step-visual-head h3{margin:0; font-size:19px; color:#0b335a; line-height:1.35}
 .step-visual-head .sub{font-size:13px; color:var(--muted)}
-.checklist{list-style:none; margin:8px 0 0; padding:6px 18px 18px}
-.checklist li{position:relative; padding:9px 0 9px 34px; border-top:1px dashed #dbe9f2; color:#22416f}
-.checklist li:first-child{border-top:0}
-.checklist li::before{
-  content:"✓"; position:absolute; left:0; top:9px; width:23px; height:23px; border-radius:50%;
-  background:#dff0fa; color:#0c679b; font-size:13px; font-weight:800; display:grid; place-items:center;
-}
+.step-desc{margin:0; padding:4px 18px 18px 86px; color:#22416f; line-height:1.7; word-break:keep-all}
+@media (max-width:680px){.step-desc{padding:2px 18px 18px}}
 .picture{margin:16px 0 0}
 .picture-btn{display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in; border-radius:14px}
 .picture-btn img{display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; background:#fff;
@@ -183,7 +178,8 @@ td a:hover{text-decoration:underline}
   .components li{flex-direction:row; justify-content:space-between; align-items:center; gap:16px}
 }
 .empty{padding:26px 16px; text-align:center; color:var(--muted)}
-.continue-wrap{margin-top:18px}
+.apply-cta{margin-top:18px}
+.apply-cta .note{margin:8px 2px 0; text-align:center}
 .foot-note{margin-top:14px; text-align:center}
 
 /* ---------- product drawer (model popup) ---------- */
@@ -238,10 +234,10 @@ dialog#zoom::backdrop{background:rgba(0,0,0,.72)}
 .mobile-samsung{display:none}
 .blocked-samsung{margin:0 0 14px}
 .blocked-samsung .btn{width:100%}
-#modelsSamsungWrap{margin-top:12px}
 @media (max-width:760px), (pointer:coarse){
   main{padding-bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .mobile-samsung{display:inline-flex}
+  #stepExternal{display:none}
   .controls{display:grid; grid-template-columns:.62fr 1.28fr 1.1fr; gap:8px; padding:8px}
   .controls .btn{min-height:58px; padding:10px 5px; font-size:14.5px; text-align:center; line-height:1.35; word-break:keep-all}
   .product-bar{align-items:stretch}
@@ -272,14 +268,6 @@ dialog#zoom::backdrop{background:rgba(0,0,0,.72)}
 .return-prompt p{color:#2c5c40; margin:4px 0 12px}
 .return-actions{display:grid; gap:8px}
 .return-actions .btn{min-height:54px; font-size:15.5px}
-.mini-check{margin-top:16px; padding:16px 18px 8px; border:1px solid var(--line);
-  border-radius:16px; background:#fff}
-.mini-check h3{margin:0; font-size:16px; color:#0b335a}
-.mini-check ul{list-style:none; margin:6px 0 0; padding:0}
-.mini-check li{position:relative; padding:8px 0 8px 32px; border-top:1px dashed #dbe9f2; color:#22416f}
-.mini-check li:first-child{border-top:0}
-.mini-check li::before{content:""; position:absolute; left:2px; top:13px; width:16px; height:16px;
-  border:2px solid #7fb6d9; border-radius:5px; background:#fff}
 .copy-helper{margin-top:14px; padding:16px 18px; border-radius:14px; background:#fff7e8;
   border:1px solid #ecd9ac; color:#6b4e0a}
 .copy-helper strong{color:#5c4308}
@@ -376,12 +364,7 @@ dialog#zoom::backdrop{background:rgba(0,0,0,.72)}
             <div class="sub" id="stepSub"></div>
           </div>
         </div>
-        <ul class="checklist" id="stepChecklist"></ul>
-      </div>
-
-      <div class="mini-check">
-        <h3>이 단계에서 할 일</h3>
-        <ul id="stepMiniCheck"></ul>
+        <p class="step-desc" id="stepDesc"></p>
       </div>
 
       <div class="copy-helper hide" id="copyHelper">
@@ -465,10 +448,6 @@ dialog#zoom::backdrop{background:rgba(0,0,0,.72)}
       </div>
 
       <p class="status-note" id="modelsStatus" role="status"></p>
-      <div class="blocked-samsung hide" id="modelsSamsungWrap">
-        <a class="btn primary big" id="modelsSamsungLink" href="https://www.samsung.com/sec/business/member/indexSpecinLogin/?loginType=SPECIN&amp;returnUrl=%2Fsec%2Fbusiness%2FspecIn%2FspecInMileageApply%2F" target="specin_samsung_window">삼성 페이지 열기 ↗</a>
-      </div>
-
       <div class="tip">제공 엑셀의 ‘전체 대상’ 시트 기준입니다. 다른 시트에서 같은 모델의 금액이 다를 수 있어 공지 전 기준 확인이 필요합니다. 모델명을 누르면 삼성닷컴 검색 결과가 열립니다.</div>
 
       <label class="search-label" for="search">모델명 검색</label>
@@ -487,8 +466,9 @@ dialog#zoom::backdrop{background:rgba(0,0,0,.72)}
         <p class="note warn hide" id="duplicateNote">동일 모델명이 여러 항목에 있어 각 항목이 합산됩니다. 금액을 확인해 주세요.</p>
       </div>
 
-      <div class="continue-wrap">
-        <button type="button" class="btn primary big" id="continueApplyTop">스펙인마일리지 신청하기 →</button>
+      <div class="apply-cta">
+        <button type="button" class="btn primary big" id="continueApply">스펙인마일리지 신청하기 →</button>
+        <p class="note">신청 안내 4단계를 확인한 뒤 삼성 사이트에서 제출해 주세요.</p>
       </div>
 
       <div class="count-line">
@@ -506,10 +486,6 @@ dialog#zoom::backdrop{background:rgba(0,0,0,.72)}
         <div class="empty hide" id="emptyState">표시할 모델이 없습니다. 모델명을 입력하거나 ‘전체 목록 보기’를 눌러 주세요.</div>
       </div>
 
-      <div class="continue-wrap">
-        <button type="button" class="btn primary big" id="continueApplyBottom">스펙인마일리지 신청하기 →</button>
-        <p class="note foot-note">신청 안내 4단계를 확인한 뒤 삼성 사이트에서 제출해 주세요.</p>
-      </div>
     </div>
   </section>
 
@@ -561,22 +537,6 @@ var PREP_ITEMS = {
     "인테리어사 정보 (회사명·담당자·연락처)",
     "삼성 가전 모델명이 적힌 도면 파일"]
 };
-var JOIN_CHECKS = [
-  ["필수 약관 읽기", "필수 항목에 동의하기", "선택 동의는 원하는 대로 정하기", "다음 누르기"],
-  ["이메일 인증하기", "이름·비밀번호·연락처 입력하기", "본인 명의 휴대폰으로 본인인증하기"],
-  ["사업자등록번호 입력하고 확인하기", "해당 회사 선택하기", "주소·업종을 실제 정보에 맞게 선택하기"],
-  ["사업자등록증 파일 첨부하기", "건강보험 자격득실확인서 첨부하기", "주민등록번호 뒷자리 가렸는지 확인하기"],
-  ["직책·직위와 직원 수 선택하기", "관심 제품에서 빌트인가전·가전 모두 선택하기", "확인 누르기"],
-  ["스펙인 가입 완료 확인하기", "마일리지몰 바로가기 누르기", "안 열리면 스펙인 로그인 후 다시 누르기"],
-  ["회원가입 선택하기", "약관 확인하고 동의하기"],
-  ["가입 정보 입력하기", "아이디 중복 확인하기", "본인인증하고 가입 완료 화면 확인하기"]
-];
-var APPLY_CHECKS = [
-  ["프로젝트명 앞에 [인테리어] 붙이기", "도로명과 동·호수까지 입력하기", "인테리어사 정보 입력하기", "설계사무소 직접설계 선택하고 삼성 담당자 검색하기"],
-  ["건설사 선택하기", "인테리어사명·연락처 입력하기", "발주유형은 민수유통 선택하기", "공사구분과 연면적 입력하기"],
-  ["현장주소 입력하기", "건물용도 선택하기", "동·호수와 모델명이 적힌 도면 첨부하기"],
-  ["약관확인 눌러 내용 보기", "필요한 동의 선택하기", "입력 내용 확인하고 제출하기"]
-];
 
 var JOIN_IMAGES = [1, 2, 3, 4, 4, 5, 6, 6];
 var APPLY_IMAGES = [8, 9, 11, 10];
@@ -610,18 +570,6 @@ var pendingAt = 0;
 
 function currentSteps(){ return mode === "join" ? JOIN_STEPS : APPLY_STEPS; }
 
-function splitSentences(text){
-  var parts = [], buf = "";
-  for (var i = 0; i < text.length; i++){
-    buf += text[i];
-    if (text[i] === "." && (i === text.length - 1 || text[i + 1] === " ")){
-      parts.push(buf.trim()); buf = "";
-    }
-  }
-  if (buf.trim()) parts.push(buf.trim());
-  return parts.filter(Boolean);
-}
-
 function renderWizard(){
   var steps = currentSteps();
   var step = steps[stepIndex];
@@ -635,21 +583,8 @@ function renderWizard(){
     ? (stepIndex < 5 ? "삼성 스펙인 가입 화면에서 진행합니다." : "마일리지몰 가입을 진행합니다.")
     : "삼성 스펙인 마일리지 신청 화면에서 진행합니다.";
 
-  var list = $("stepChecklist");
-  list.replaceChildren();
-  splitSentences(step[1]).forEach(function(sentence){
-    var li = document.createElement("li");
-    li.textContent = sentence;
-    list.appendChild(li);
-  });
+  $("stepDesc").textContent = step[1];
 
-  var mini = $("stepMiniCheck");
-  mini.replaceChildren();
-  (mode === "join" ? JOIN_CHECKS : APPLY_CHECKS)[stepIndex].forEach(function(item){
-    var li = document.createElement("li");
-    li.textContent = item;
-    mini.appendChild(li);
-  });
   $("copyHelper").classList.toggle("hide", !(mode === "apply" && stepIndex === 0));
   $("copyStatus").textContent = "";
 
@@ -813,14 +748,13 @@ function openSamsung(url){
   }
   return tab;
 }
-function startApplyModels(statusMessage, showSamsungLink){
+function startApplyModels(statusMessage){
   mode = "apply";
   stepIndex = 0;
   showAllModels = false;
   $("search").value = EXAMPLE;
   renderModels();
   setStatus("modelsStatus", statusMessage || "");
-  $("modelsSamsungWrap").classList.toggle("hide", !(showSamsungLink || isMobile()));
   show("models", "modelsTitle");
 }
 function fallbackStart(which, message){
@@ -828,7 +762,7 @@ function fallbackStart(which, message){
     startWizard("join");
     setStatus("popupStatus", message);
   } else {
-    startApplyModels(message, true);
+    startApplyModels(message);
   }
 }
 /* ---------------- mobile sequential flow ---------------- */
@@ -987,7 +921,7 @@ function launchGuide(which){
     if (which === "join"){
       beginMobileFlow("join");
     } else {
-      startApplyModels("모델을 확인한 뒤 ‘스펙인마일리지 신청하기’를 누르면 준비물 확인부터 안내가 시작돼요.", false);
+      startApplyModels("모델을 확인한 뒤 ‘스펙인마일리지 신청하기’를 누르면 준비물 확인부터 안내가 시작돼요.");
     }
     return;
   }
@@ -1017,7 +951,7 @@ $("openJoin").addEventListener("click", function(){
   else launchGuide("join");
 });
 $("openApply").addEventListener("click", function(){
-  if (inGuideWindow()) startApplyModels("", false);
+  if (inGuideWindow()) startApplyModels("");
   else launchGuide("apply");
 });
 $("stepExternal").addEventListener("click", function(event){
@@ -1034,7 +968,6 @@ $("wizardSamsungLink").addEventListener("click", function(){
   $("wizardSamsungWrap").classList.add("hide");
 });
 $("wizardModels").addEventListener("click", function(){
-  if (isMobile()) $("modelsSamsungWrap").classList.remove("hide");
   renderModels();
   show("models", "modelsTitle");
 });
@@ -1046,8 +979,7 @@ function goApplyGuide(){
   if (isMobile()) beginMobileFlow("apply");
   else startWizard("apply");
 }
-$("continueApplyTop").addEventListener("click", goApplyGuide);
-$("continueApplyBottom").addEventListener("click", goApplyGuide);
+$("continueApply").addEventListener("click", goApplyGuide);
 
 /* ---------------- mobile prep / return / copy ---------------- */
 $("prepStart").addEventListener("click", function(){
@@ -1112,7 +1044,7 @@ $("completeHome").addEventListener("click", function(){
   updateResumeCard();
 });
 $("completeNext").addEventListener("click", function(){
-  startApplyModels("", false);
+  startApplyModels("");
 });
 
 /* ---------------- example image zoom ---------------- */
@@ -1313,7 +1245,7 @@ if (window.location.hash === "#guide-join"){
   setStatus("popupStatus", "별도로 열린 삼성 사이트 창에서 가입을 진행해 주세요.");
 } else if (window.location.hash === "#guide-apply"){
   lastSamsungUrl = URL_APPLY;
-  startApplyModels("별도로 열린 삼성 사이트 창에서 마일리지 신청을 진행해 주세요. 먼저 모델의 예상 마일리지를 확인해 보세요.", false);
+  startApplyModels("별도로 열린 삼성 사이트 창에서 마일리지 신청을 진행해 주세요. 먼저 모델의 예상 마일리지를 확인해 보세요.");
 } else if (isMobile()){
   updateResumeCard();
 }
