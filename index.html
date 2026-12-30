@@ -350,6 +350,9 @@ dialog#zoom::backdrop{background:rgba(0,0,0,.72)}
   font-weight:600; color:#22416f; line-height:1.45}
 .prep-item input{flex:none; width:28px; height:28px; accent-color:#0b477c; margin:0}
 .prep-item.checked label{border-color:#7fb6d9; background:var(--sky-soft)}
+.prep-item-action{margin-top:8px}
+.prep-item-action .btn{width:100%; min-height:52px; background:#fff; border:1.5px solid #7fb6d9; color:#0b477c}
+.prep-item-action .btn:hover{background:var(--sky-soft)}
 .prep-count{margin:16px 0 10px; font-weight:800; color:#0b335a}
 .method-note{margin-top:12px; padding:14px 16px; border-radius:12px; background:var(--sky-soft);
   border:1px solid #d3e8f5; color:#143b5c; font-size:14.5px}
@@ -943,6 +946,18 @@ function renderPrep(){
     label.appendChild(box);
     label.appendChild(span);
     li.appendChild(label);
+    if (item.indexOf("건강보험 자격득실확인서") !== -1){
+      var action = document.createElement("div");
+      action.className = "prep-item-action";
+      var link = document.createElement("a");
+      link.className = "btn";
+      link.href = "https://www.nhis.or.kr/nhis/index.do";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "국민건강보험공단 바로가기 ↗";
+      action.appendChild(link);
+      li.appendChild(action);
+    }
     list.appendChild(li);
   });
   updatePrepCount();
