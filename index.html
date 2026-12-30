@@ -178,6 +178,77 @@ td a:hover{text-decoration:underline}
   .components li{flex-direction:row; justify-content:space-between; align-items:center; gap:16px}
 }
 .empty{padding:26px 16px; text-align:center; color:var(--muted)}
+/* quantity rows */
+.model-head,.model-row{display:grid; grid-template-columns:128px minmax(0,1fr) 104px 136px 118px;
+  gap:6px 14px; align-items:center; padding:12px 14px}
+.model-head{background:#f2f8fc; color:#365c73; font-size:13px; font-weight:700; letter-spacing:.02em;
+  border-bottom:1px solid #e0ebf1}
+.model-head .h-unit,.model-head .h-sub{text-align:right}
+.model-head .h-qty{text-align:center}
+.model-row{border-bottom:1px solid #e0ebf1}
+.model-row:last-child{border-bottom:0}
+.model-row:nth-child(even){background:#fbfdff}
+.model-row.has-qty{background:#eef6fc}
+.mr-cat{color:var(--muted); font-size:14px; overflow-wrap:anywhere}
+.mr-main{min-width:0}
+.mr-main>a{color:#0c679b; font-weight:700; text-decoration:none; display:inline-block; padding:4px 0; min-height:32px; overflow-wrap:anywhere}
+.mr-main>a:hover{text-decoration:underline}
+.mr-unit,.mr-sub{text-align:right; white-space:nowrap; color:#365c73}
+.mr-sub{font-weight:800; color:#0b335a; font-size:16px}
+.mr-unit .lab,.mr-sub .lab{display:none}
+.model-row.is-component{background:#f7fafc; color:var(--muted)}
+.model-row.is-component .mr-main{padding-left:18px}
+.model-row.is-component .mr-main>a{color:#5b7a8f; font-weight:600}
+.model-row.is-component .mr-unit{color:#7d97a9}
+.included-note{display:block; font-size:12.5px; color:#7d97a9; font-weight:600}
+.qty-ctrl{display:flex; align-items:stretch; justify-content:center; gap:0}
+.qty-btn{width:40px; min-height:44px; border:1.5px solid #afcadb; background:#fff; color:#0b477c;
+  font-size:20px; font-weight:800; line-height:1; padding:0}
+.qty-btn:first-child{border-radius:10px 0 0 10px}
+.qty-btn:last-child{border-radius:0 10px 10px 0}
+.qty-btn:hover{background:var(--sky-soft)}
+.qty-btn:active{background:#d8eaf5}
+.qty-btn:disabled{opacity:.35; cursor:default}
+.qty-input{width:52px; min-height:44px; border:1.5px solid #afcadb; border-left:0; border-right:0;
+  text-align:center; font-size:16px; font-weight:800; color:#0b335a; background:#fff; padding:0 2px;
+  -moz-appearance:textfield; appearance:textfield}
+.qty-input::-webkit-outer-spin-button,.qty-input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+.qty-input:focus{outline:3px solid rgba(76,169,213,.45); outline-offset:-1px; position:relative; z-index:1}
+.qty-none{text-align:center; color:#a7bfcf; font-weight:700}
+.summary-bar{position:sticky; z-index:5;
+  bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  margin-top:14px; border-radius:16px; padding:14px 16px; color:#fff;
+  background:linear-gradient(120deg,var(--navy),var(--blue));
+  box-shadow:0 14px 32px rgba(8,42,73,.28); display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center}
+.summary-stats{display:flex; flex-wrap:wrap; gap:4px 20px; align-items:baseline; flex:1; min-width:220px}
+.summary-stats .stat{font-size:13.5px; color:#cfe6f4; font-weight:600; white-space:nowrap}
+.summary-stats .stat b{color:#fff; font-size:16px}
+.summary-stats .stat.total b{font-size:21px}
+.summary-actions{display:flex; gap:8px; flex-wrap:wrap}
+.summary-actions .btn{min-height:46px; padding:10px 14px; background:rgba(255,255,255,.14); color:#fff;
+  border:1px solid rgba(255,255,255,.45)}
+.summary-actions .btn:hover{background:rgba(255,255,255,.26)}
+.summary-actions .btn:disabled{opacity:.4}
+.copy-status-bar{flex-basis:100%; font-size:13.5px; font-weight:700; color:#bfe6c8}
+.copy-status-bar:empty{display:none}
+@media (max-width:680px){
+  .model-head{display:none}
+  .model-row{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    grid-template-areas:"cat cat cat" "main main main" "unit qty sub";
+    padding:12px; gap:2px 10px}
+  .mr-cat{grid-area:cat; font-size:12.5px; font-weight:700; letter-spacing:.02em}
+  .mr-main{grid-area:main}
+  .mr-unit{grid-area:unit; text-align:left; align-self:center}
+  .mr-sub{grid-area:sub; align-self:center}
+  .mr-unit .lab,.mr-sub .lab{display:block; font-size:11.5px; font-weight:700; color:#7d97a9; letter-spacing:.04em}
+  .qty-ctrl{grid-area:qty}
+  .qty-btn{width:38px}
+  .qty-input{width:46px}
+  .qty-none{grid-area:qty; align-self:center; min-width:122px}
+  .summary-bar{padding:12px 14px}
+  .summary-actions{flex-basis:100%}
+  .summary-actions .btn{flex:1}
+}
 .apply-cta{margin-top:18px}
 .apply-cta .note{margin:8px 2px 0; text-align:center}
 .foot-note{margin-top:14px; text-align:center}
@@ -462,7 +533,7 @@ dialog#zoom::backdrop{background:rgba(0,0,0,.72)}
       <div class="total-box" id="totalBox" aria-live="polite">
         <div class="label">마일리지 합계</div>
         <div class="amount" id="totalAmount">0원</div>
-        <p class="note">표시된 모델을 각 1회씩 합산합니다. 세트 구성품 금액은 세트 합계에 포함되어 중복 합산하지 않습니다.</p>
+        <p class="note">모델별 수량을 입력하면 소계와 합계가 바로 계산됩니다. 세트 모델은 세트 모델 행에 수량을 입력하세요. 세트 구성품 금액은 세트 합계에 포함되어 중복 합산하지 않습니다.</p>
         <p class="note warn hide" id="duplicateNote">동일 모델명이 여러 항목에 있어 각 항목이 합산됩니다. 금액을 확인해 주세요.</p>
       </div>
 
@@ -477,13 +548,25 @@ dialog#zoom::backdrop{background:rgba(0,0,0,.72)}
       </div>
 
       <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th class="c-cat">품목 구분</th><th>모델명</th><th class="c-amt">마일리지 금액</th></tr>
-          </thead>
-          <tbody id="rows"></tbody>
-        </table>
+        <div class="model-head" aria-hidden="true">
+          <span>품목 구분</span><span>모델명</span>
+          <span class="h-unit">단가</span><span class="h-qty">수량</span><span class="h-sub">소계</span>
+        </div>
+        <div id="rows"></div>
         <div class="empty hide" id="emptyState">표시할 모델이 없습니다. 모델명을 입력하거나 ‘전체 목록 보기’를 눌러 주세요.</div>
+      </div>
+
+      <div class="summary-bar" id="summaryBar">
+        <div class="summary-stats" aria-live="polite">
+          <span class="stat">선택 모델 <b id="sumModels">0개</b></span>
+          <span class="stat">총 수량 <b id="sumQty">0개</b></span>
+          <span class="stat total">마일리지 합계 <b id="sumTotal">0원</b></span>
+        </div>
+        <div class="summary-actions">
+          <button type="button" class="btn" id="resetQty">수량 초기화</button>
+          <button type="button" class="btn" id="copySelection" disabled>선택 내역 복사</button>
+        </div>
+        <span class="copy-status-bar" id="copySelectionStatus" role="status"></span>
       </div>
 
     </div>
@@ -1124,6 +1207,69 @@ document.addEventListener("keydown", function(event){
 /* ---------------- model checker ---------------- */
 var showAllModels = false;
 
+/* 수량 상태: MODELS 인덱스 기준. 직접 입력한 수량만 저장하고,
+   입력하지 않은 행은 전체 목록에서는 0, 검색 결과에서는 1로 계산한다. */
+var QTY_KEY = "bluespace-model-qty-v1";
+var qtyMap = {};
+try {
+  var savedQty = JSON.parse(localStorage.getItem(QTY_KEY) || "null");
+  if (savedQty && typeof savedQty === "object") qtyMap = savedQty;
+} catch (e) {}
+function saveQty(){
+  try { localStorage.setItem(QTY_KEY, JSON.stringify(qtyMap)); } catch (e) {}
+}
+function isComponentRow(row){ return row[2] === "세트 구성품"; }
+function effectiveQty(idx, row){
+  if (isComponentRow(row)) return 0;
+  if (Object.prototype.hasOwnProperty.call(qtyMap, idx)){
+    var v = parseInt(qtyMap[idx], 10);
+    return isNaN(v) || v < 0 ? 0 : v;
+  }
+  return showAllModels ? 0 : 1;
+}
+function setQty(idx, value){
+  var v = parseInt(value, 10);
+  if (isNaN(v) || v < 0) v = 0;
+  if (v > 9999) v = 9999;
+  qtyMap[idx] = v;
+  saveQty();
+  updateTotals();
+}
+
+var currentRows = [];
+
+function updateTotals(){
+  var total = 0, totalQty = 0, selected = 0;
+  currentRows.forEach(function(item){
+    var qty = effectiveQty(item.idx, item.row);
+    var amount = Number(item.row[1] || 0);
+    if (isComponentRow(item.row)){
+      item.subEl.textContent = "포함";
+    } else {
+      item.subEl.textContent = won(amount * qty);
+      total += amount * qty;
+      totalQty += qty;
+      if (qty > 0) selected += 1;
+      item.el.classList.toggle("has-qty", qty > 0);
+      if (item.minusBtn) item.minusBtn.disabled = qty <= 0;
+      if (item.input && document.activeElement !== item.input){
+        item.input.value = Object.prototype.hasOwnProperty.call(qtyMap, item.idx)
+          ? String(qty) : (qty > 0 ? String(qty) : "");
+      }
+      item.compPrices.forEach(function(cp){
+        cp.el.textContent = qty > 1
+          ? won(cp.unit) + " × " + qty + " = " + won(cp.unit * qty)
+          : won(cp.unit);
+      });
+    }
+  });
+  $("totalAmount").textContent = won(total);
+  $("sumModels").textContent = selected.toLocaleString("ko-KR") + "개";
+  $("sumQty").textContent = totalQty.toLocaleString("ko-KR") + "개";
+  $("sumTotal").textContent = won(total);
+  $("copySelection").disabled = totalQty <= 0;
+}
+
 function modelLink(model){
   var a = document.createElement("a");
   a.href = searchUrl(model);
@@ -1139,6 +1285,48 @@ function modelLink(model){
   return a;
 }
 
+function qtyControl(idx, model){
+  var wrap = document.createElement("div");
+  wrap.className = "qty-ctrl";
+  var minus = document.createElement("button");
+  minus.type = "button";
+  minus.className = "qty-btn";
+  minus.textContent = "−";
+  minus.setAttribute("aria-label", model + " 수량 줄이기");
+  var input = document.createElement("input");
+  input.className = "qty-input";
+  input.type = "number";
+  input.inputMode = "numeric";
+  input.min = "0";
+  input.max = "9999";
+  input.step = "1";
+  input.placeholder = "0";
+  input.setAttribute("aria-label", model + " 수량");
+  var plus = document.createElement("button");
+  plus.type = "button";
+  plus.className = "qty-btn";
+  plus.textContent = "+";
+  plus.setAttribute("aria-label", model + " 수량 늘리기");
+
+  minus.addEventListener("click", function(){
+    setQty(idx, effectiveQty(idx, MODELS[idx]) - 1);
+  });
+  plus.addEventListener("click", function(){
+    setQty(idx, effectiveQty(idx, MODELS[idx]) + 1);
+  });
+  input.addEventListener("input", function(){
+    if (input.value === ""){ setQty(idx, 0); return; }
+    setQty(idx, input.value);
+  });
+  input.addEventListener("blur", function(){ updateTotals(); });
+  input.addEventListener("focus", function(){ input.select(); });
+
+  wrap.appendChild(minus);
+  wrap.appendChild(input);
+  wrap.appendChild(plus);
+  return { wrap: wrap, input: input, minus: minus };
+}
+
 function renderModels(){
   var terms = [];
   var seenTerm = {};
@@ -1152,8 +1340,9 @@ function renderModels(){
     return terms.some(function(q){ return key.indexOf(q) !== -1; });
   }
 
-  var filtered = MODELS.filter(function(row){
-    return terms.length ? matches(row[0]) : showAllModels;
+  var filtered = [];
+  MODELS.forEach(function(row, idx){
+    if (terms.length ? matches(row[0]) : showAllModels) filtered.push({ idx: idx, row: row });
   });
   var missing = terms.filter(function(q){
     return !MODELS.some(function(row){
@@ -1164,32 +1353,44 @@ function renderModels(){
   $("countText").textContent = filtered.length.toLocaleString("ko-KR") + "개 항목";
   $("missingText").textContent = missing.length ? "검색 결과 없음: " + missing.join(", ") : "";
   $("totalBox").classList.toggle("hide", showAllModels);
-  $("totalAmount").textContent = won(filtered.reduce(function(sum, row){ return sum + Number(row[1] || 0); }, 0));
 
   var seen = {}, hasDuplicate = false;
-  filtered.forEach(function(row){
-    var key = row[0].toUpperCase();
+  filtered.forEach(function(item){
+    var key = item.row[0].toUpperCase();
     if (seen[key]) hasDuplicate = true;
     seen[key] = true;
   });
   $("duplicateNote").classList.toggle("hide", !hasDuplicate);
   $("emptyState").classList.toggle("hide", filtered.length > 0);
 
-  var tbody = $("rows");
-  tbody.replaceChildren();
-  filtered.forEach(function(row){
+  var list = $("rows");
+  list.replaceChildren();
+  currentRows = [];
+  filtered.forEach(function(item){
+    var idx = item.idx, row = item.row;
     var model = row[0], amount = row[1], category = row[2];
-    var tr = document.createElement("tr");
+    var component = isComponentRow(row);
 
-    var catCell = document.createElement("td");
-    catCell.className = "c-cat";
+    var el = document.createElement("div");
+    el.className = "model-row" + (component ? " is-component" : "");
+
+    var catCell = document.createElement("div");
+    catCell.className = "mr-cat";
     catCell.textContent = category;
 
-    var modelCell = document.createElement("td");
-    modelCell.appendChild(modelLink(model));
+    var mainCell = document.createElement("div");
+    mainCell.className = "mr-main";
+    mainCell.appendChild(modelLink(model));
+    if (component){
+      var note = document.createElement("span");
+      note.className = "included-note";
+      note.textContent = "세트에 포함 · 합계 제외";
+      mainCell.appendChild(note);
+    }
 
+    var compPrices = [];
     var parts = SET_ITEMS[model];
-    if (parts){
+    if (parts && !component){
       var details = document.createElement("details");
       details.className = "set-detail";
       details.open = true;
@@ -1201,25 +1402,97 @@ function renderModels(){
         var li = document.createElement("li");
         var price = document.createElement("b");
         price.textContent = won(part[1]);
+        compPrices.push({ unit: Number(part[1] || 0), el: price });
         li.appendChild(modelLink(part[0]));
         li.appendChild(price);
         ul.appendChild(li);
       });
       details.appendChild(summary);
       details.appendChild(ul);
-      modelCell.appendChild(details);
+      mainCell.appendChild(details);
     }
 
-    var moneyCell = document.createElement("td");
-    moneyCell.className = "c-amt";
-    moneyCell.textContent = won(amount);
+    var unitCell = document.createElement("div");
+    unitCell.className = "mr-unit";
+    var unitLab = document.createElement("span");
+    unitLab.className = "lab";
+    unitLab.textContent = "단가";
+    unitCell.appendChild(unitLab);
+    unitCell.appendChild(document.createTextNode(won(amount)));
 
-    tr.appendChild(catCell);
-    tr.appendChild(modelCell);
-    tr.appendChild(moneyCell);
-    tbody.appendChild(tr);
+    var subCell = document.createElement("div");
+    subCell.className = "mr-sub";
+    var subLab = document.createElement("span");
+    subLab.className = "lab";
+    subLab.textContent = "소계";
+    var subVal = document.createElement("span");
+    subCell.appendChild(subLab);
+    subCell.appendChild(subVal);
+
+    var record = { idx: idx, row: row, el: el, subEl: subVal, compPrices: compPrices,
+                   input: null, minusBtn: null };
+
+    el.appendChild(catCell);
+    el.appendChild(mainCell);
+    el.appendChild(unitCell);
+    if (component){
+      var none = document.createElement("div");
+      none.className = "qty-none";
+      none.textContent = "—";
+      none.setAttribute("aria-label", "세트 구성품은 수량을 입력하지 않습니다");
+      el.appendChild(none);
+    } else {
+      var ctrl = qtyControl(idx, model);
+      record.input = ctrl.input;
+      record.minusBtn = ctrl.minus;
+      el.appendChild(ctrl.wrap);
+    }
+    el.appendChild(subCell);
+
+    list.appendChild(el);
+    currentRows.push(record);
   });
+  updateTotals();
 }
+
+$("resetQty").addEventListener("click", function(){
+  /* 저장된 수량을 지우고 기본값으로 되돌린다: 전체 목록 0, 검색 결과 각 1 */
+  qtyMap = {};
+  try { localStorage.removeItem(QTY_KEY); } catch (e) {}
+  $("copySelectionStatus").textContent = "";
+  updateTotals();
+});
+$("copySelection").addEventListener("click", function(){
+  var lines = [], total = 0;
+  currentRows.forEach(function(item){
+    if (isComponentRow(item.row)) return;
+    var qty = effectiveQty(item.idx, item.row);
+    if (qty <= 0) return;
+    var sub = Number(item.row[1] || 0) * qty;
+    total += sub;
+    lines.push(item.row[0] + " × " + qty + " = " + won(sub));
+  });
+  if (!lines.length) return;
+  lines.push("마일리지 합계: " + won(total));
+  var text = lines.join("\n");
+  function done(){ $("copySelectionStatus").textContent = "선택 내역이 복사됐어요."; }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    if (ok) done();
+    else $("copySelectionStatus").textContent = "복사가 안 됐어요. 화면의 합계를 직접 확인해 주세요.";
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+});
 
 $("search").addEventListener("input", function(){
   showAllModels = false;
